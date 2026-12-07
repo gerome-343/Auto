@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+
+
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Autowerkstatt Brookkehre in Hamburg-Bergedorf. Kontakt, Öffnungszeiten und Informationen zur Hauptuntersuchung.">
+  <title>Autowerkstatt Brookkehre | Hamburg</title>
+
+
+  <style>
+    :root {
+      --bg: #0c1117;
+      --panel: #151d26;
+      --panel-light: #1d2834;
+      --text: #f4f7fa;
+      --muted: #aab5c1;
+      --accent: #ff6b35;
+      --accent-hover: #ff8254;
+      --line: rgba(255,255,255,.12);
+      --radius: 18px;
+      --max-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.12; }
+    h1 { font-size: clamp(2.7rem, 6vw, 5.2rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.04em; }
+    h3 { font-size: 1.2rem; }
+    p { color: var(--muted); }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: var(--accent-hover);
+    }
+
+    .button.secondary {
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      border-color: var(--line);
+    }
+
+    .button.secondary:hover { background: rgba(255,255,255,.12); }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12,17,23,.9);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #111;
+      font-size: 1.3rem;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: #d7dee6;
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links .button { color: #111; }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 105px 0 90px;
+      background:
+        radial-gradient(ellipse at 82% 25%, rgba(255,107,53,.22), transparent 35%),
+        linear-gradient(120deg, #0c1117 20%, #17212c 100%);
+    }
+
+    .hero::after {
+      content: "BROOKKEHRE";
+      position: absolute;
+      right: -25px;
+      bottom: -50px;
+      color: rgba(255,255,255,.025);
+      font-size: clamp(5rem, 15vw, 14rem);
+      font-weight: 900;
+      letter-spacing: -.08em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero h1 { max-width: 780px; margin: 22px 0; }
+    .hero h1 span { color: var(--accent); }
+    .hero-copy { max-width: 590px; font-size: 1.08rem; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-card {
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, transparent 10%, rgba(0,0,0,.8) 100%),
+        radial-gradient(circle at 70% 20%, rgba(255,107,53,.4), transparent 30%),
+        linear-gradient(135deg, #303d4b, #111820 65%);
+      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+    }
+
+    .hero-card .big-number {
+      color: var(--accent);
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: -.06em;
+    }
+
+    .hero-card p { margin-bottom: 0; color: #d0d7df; }
+
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quick-info article {
+      padding: 24px max(20px, calc((100vw - var(--max-width)) / 2));
+      background: #101720;
+    }
+
+    .quick-info strong { display: block; margin-bottom: 4px; }
+    .quick-info span { color: var(--muted); font-size: .92rem; }
+
+    section { padding: 95px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 42px; }
+    .section-heading h2 { margin: 16px 0; }
+
+    /* Leistungen / Kontakt-Kacheln */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .info-card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+
+    .info-card .icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      background: rgba(255,107,53,.12);
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+
+    .info-card p { margin-bottom: 0; }
+
+    /* HU */
+    .hu-section { background: #111820; }
+
+    .hu-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .hu-panel {
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--panel);
+    }
+
+    .hu-panel h3 { margin-bottom: 10px; }
+    .hu-panel p { margin-bottom: 22px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      color: #dbe2e9;
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: #0e141b;
+      color: var(--text);
+    }
+
+    input:focus { border-color: var(--accent); }
+
+    .form-note {
+      margin: 16px 0 20px;
+      font-size: .82rem;
+    }
+
+    /* Kontakt */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    .contact-item .icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--panel-light);
+      color: var(--accent);
+    }
+
+    .contact-item strong { display: block; }
+    .contact-item p { margin: 3px 0 0; }
+
+    .hours {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--panel);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .hours-row strong { color: var(--text); }
+    .hours-row:last-child { border-bottom: 0; }
+
+    .hours-note {
+      margin: 20px 0 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255,107,53,.1);
+      color: #ffd1c1;
+      font-size: .9rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+      background: #090d12;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .hu-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 35px; }
+      .hero-card { min-height: 280px; }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+      .quick-info article { padding: 20px; }
+    }
+
+    @media (max-width: 700px) {
+      .container { width: min(100% - 28px, var(--max-width)); }
+      .nav { min-height: 70px; }
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px 20px;
+        border-bottom: 1px solid var(--line);
+        background: #0c1117;
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 0; }
+      .nav-links .button { margin-top: 8px; }
+      .hero { padding: 75px 0 60px; }
+      section { padding: 70px 0; }
+      .quick-info { grid-template-columns: 1fr; }
+      .quick-info article { padding: 17px 20px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .hu-panel, .hours { padding: 23px; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+
+
+</head>
+
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#start" aria-label="Autowerkstatt Brookkehre – Startseite">
+        <span class="brand-mark">B</span>
+        <span>
+          Autowerkstatt Brookkehre
+          <small>Hamburg-Bergedorf</small>
+        </span>
+      </a>
+
+
+<button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+
+<nav class="nav-links" id="navLinks">
+<a href="#werkstatt">Werkstatt</a>
+<a href="#hu">Hauptuntersuchung</a>
+<a href="#kontakt">Kontakt</a>
+<a class="button" href="tel:+494079011753">Jetzt anrufen ↗</a>
+</nav>
+</div>
+
+  </header>
+
+
+  <main>
+    <section class="hero" id="start">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Ihre Werkstatt in Hamburg</span>
+          <h1>Gut betreut.<br><span>Sicher unterwegs.</span></h1>
+          <p class="hero-copy">
+            Sie suchen eine Autowerkstatt in Hamburg-Bergedorf?
+            Nehmen Sie Kontakt mit der Autowerkstatt Brookkehre auf –
+            wir helfen Ihnen gern bei Ihrem Anliegen weiter.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="tel:+494079011753">040 79011753 anrufen ↗</a>
+            <a class="button secondary" href="#kontakt">Kontakt & Öffnungszeiten</a>
+          </div>
+        </div>
+
+
+<aside class="hero-card">
+<span class="eyebrow">Autowerkstatt Brookkehre</span>
+<div class="big-number">HU</div>
+<h2>Hauptuntersuchung</h2>
+<p>Dienstags nach Vereinbarung. Fragen Sie direkt nach einem passenden Termin.</p>
+</aside>
+</div>
+</section>
+
+<div class="quick-info">
+<article>
+<strong>Standort</strong>
+<span>Brookkehre 33, 21029 Hamburg</span>
+</article>
+<article>
+<strong>Öffnungszeiten</strong>
+<span>Montag bis Freitag · 08:00–17:00 Uhr</span>
+</article>
+<article>
+<strong>Direkter Kontakt</strong>
+<span><a href="tel:+494079011753">040 79011753</a></span>
+</article>
+</div>
+
+<section id="werkstatt">
+<div class="container">
+<div class="section-heading">
+<span class="eyebrow">Willkommen</span>
+<h2>Ihre Werkstatt.<br>Ihr Ansprechpartner.</h2>
+<p>
+Ob Sie eine Frage zu Ihrem Fahrzeug haben oder einen Termin abstimmen möchten:
+Melden Sie sich telefonisch oder per E-Mail. Gemeinsam lässt sich klären,
+was für Ihr Anliegen der nächste Schritt ist.
+</p>
+</div>
+
+<div class="info-grid">
+<article class="info-card">
+<div class="icon">⌖</div>
+<h3>In Bergedorf</h3>
+<p>Sie finden uns in der Brookkehre 33 in 21029 Hamburg.</p>
+</article>
+
+<article class="info-card">
+<div class="icon">◷</div>
+<h3>Klare Öffnungszeiten</h3>
+<p>Wir sind werktags von 08:00 bis 17:00 Uhr erreichbar. Samstags und sonntags ist geschlossen.</p>
+</article>
+
+<article class="info-card">
+<div class="icon">✓</div>
+<h3>HU nach Vereinbarung</h3>
+<p>Die Hauptuntersuchung findet dienstags nach Vereinbarung statt. Fragen Sie telefonisch nach einem Termin.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="hu-section" id="hu">
+<div class="container hu-grid">
+<div>
+<span class="eyebrow">Hauptuntersuchung</span>
+<h2>HU-Termin im Blick behalten.</h2>
+<p>
+Die Hauptuntersuchung steht an? Kontaktieren Sie die Werkstatt und stimmen
+Sie einen Termin ab. Laut aktueller Website ist die HU dienstags nach
+Vereinbarung möglich.
+</p>
+<p>
+Die bisherige Website bietet außerdem eine HU-Erinnerung an. Für diese
+Demo senden Sie Ihre Anfrage über das Formular als E-Mail an die Werkstatt.
+</p>
+<a class="button secondary" href="tel:+494079011753">HU telefonisch anfragen ↗</a>
+</div>
+
+<form class="hu-panel" id="huForm">
+<h3>HU-Erinnerung anfragen</h3>
+<p>Tragen Sie Ihre Kontaktdaten ein. Ihr E-Mail-Programm öffnet anschließend eine vorbereitete Nachricht.</p>
+
+<div class="form-grid">
+<div class="field">
+<label for="plate">Kennzeichen</label>
+<input id="plate" name="plate" placeholder="z. B. HH AB 123" required>
+</div>
+
+<div class="field">
+<label for="name">Name</label>
+<input id="name" name="name" autocomplete="name" required>
+</div>
+
+<div class="field full">
+<label for="email">E-Mail-Adresse</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+</div>
+
+<div class="field full">
+<label for="date">HU-Termin (falls bekannt)</label>
+<input id="date" name="date" type="date">
+</div>
+</div>
+
+<p class="form-note">
+Demo: Die Angaben werden nicht auf dieser Website gespeichert oder automatisch versendet.
+Prüfen Sie die E-Mail vor dem Absenden.
+</p>
+
+<button class="button" type="submit">E-Mail vorbereiten ↗</button>
+</form>
+</div>
+</section>
+
+<section id="kontakt">
+<div class="container contact-grid">
+<div>
+<span class="eyebrow">Kontakt</span>
+<h2>Wir sind für Sie da.</h2>
+<p>
+Rufen Sie an oder schreiben Sie eine E-Mail, wenn Sie Fragen haben
+oder einen Termin vereinbaren möchten.
+</p>
+
+<div class="contact-list">
+<div class="contact-item">
+<span class="icon">⌖</span>
+<div>
+<strong>Adresse</strong>
+<p>Brookkehre 33<br>21029 Hamburg</p>
+<a class="button secondary" style="margin-top:12px" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Brookkehre+33%2C+21029+Hamburg">
+Route planen ↗
+</a>
+</div>
+</div>
+
+<div class="contact-item">
+<span class="icon">☎</span>
+<div>
+<strong>Telefon</strong>
+<p><a href="tel:+494079011753">040 79011753</a></p>
+</div>
+</div>
+
+<div class="contact-item">
+<span class="icon">✉</span>
+<div>
+<strong>E-Mail</strong>
+<p><a href="mailto:awbrookkehre@gmail.com">awbrookkehre@gmail.com</a></p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="hours">
+<h3>Öffnungszeiten</h3>
+<div class="hours-row"><span>Montag</span><strong>08:00–17:00</strong></div>
+<div class="hours-row"><span>Dienstag</span><strong>08:00–17:00</strong></div>
+<div class="hours-row"><span>Mittwoch</span><strong>08:00–17:00</strong></div>
+<div class="hours-row"><span>Donnerstag</span><strong>08:00–17:00</strong></div>
+<div class="hours-row"><span>Freitag</span><strong>08:00–17:00</strong></div>
+<div class="hours-row"><span>Samstag</span><strong>Geschlossen</strong></div>
+<div class="hours-row"><span>Sonntag</span><strong>Geschlossen</strong></div>
+<p class="hours-note">Hauptuntersuchung: dienstags nach Vereinbarung.</p>
+</div>
+</div>
+</section>
+
+  </main>
+
+
+  <footer>
+    <div class="container footer-row">
+      <span>© <span id="year"></span> Autowerkstatt Brookkehre</span>
+      <div class="footer-links">
+        <!-- Vor Veröffentlichung die offiziellen Seiten-URLs einsetzen. -->
+        <a href="/impressum">Impressum</a>
+        <a href="/datenschutz">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Menü öffnen");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("huForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const plate = document.getElementById("plate").value.trim();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const date = document.getElementById("date").value || "Noch nicht bekannt";
+
+      const subject = encodeURIComponent("Anfrage zur HU-Erinnerung");
+      const body = encodeURIComponent(
+        `Hallo Autowerkstatt Brookkehre,\n\n` +
+        `ich möchte eine HU-Erinnerung anfragen.\n\n` +
+        `Kennzeichen: ${plate}\n` +
+        `Name: ${name}\n` +
+        `E-Mail: ${email}\n` +
+        `HU-Termin: ${date}\n\n` +
+        `Viele Grüße\n${name}`
+      );
+
+      window.location.href =
+        `mailto:awbrookkehre@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+
+
+</body>
+</html>
+```
